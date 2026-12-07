@@ -2,54 +2,27 @@
 <html lang="sk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1725">
-<title>Autotesty | Testy pre autoopravárov</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Autotesty – výučbové testy</title>
 <style>
-:root{color-scheme:dark;--bg:#08121e;--card:#11263a;--line:#355773;--text:#f1f7fd;--muted:#bed1e0;--accent:#54c5ec;--green:#4cdaa4}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(ellipse at 85% 5%,#1b4562 0,transparent 38%),linear-gradient(150deg,#091521,#101e2d 70%,#07121d);color:var(--text)}
-.wrap{max-width:1120px;margin:auto;padding:36px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:25px}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.15em;font-weight:800;font-size:13px}h1{font-size:clamp(30px,5vw,46px);margin:8px 0 10px}header p{color:var(--muted);line-height:1.6;margin:0}.info{background:#13314a;border:1px solid #34627e;border-radius:12px;padding:15px 18px;margin:0 0 24px;color:#e4f3fd;line-height:1.55}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:15px}.card{background:linear-gradient(150deg,#152e45,#102335);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;min-height:190px;box-shadow:0 8px 25px #0002}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.num{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em}.status{font-size:12px;font-weight:700;color:#bed1e0}.status.ready{color:var(--green)}h2{font-size:21px;line-height:1.25;margin:15px 0 20px;flex:1}.btn{display:block;text-align:center;padding:13px 16px;border-radius:10px;text-decoration:none;font-size:16px;font-weight:800;background:#148bb9;color:white;transition:background .2s}.btn:hover,.btn:focus-visible{background:#21a9d8}.btn.disabled{background:#30485c;color:#bac9d6;cursor:not-allowed;pointer-events:none}footer{margin-top:32px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}@media(max-width:620px){.wrap{padding:22px 13px 40px}.card{min-height:165px}h2{font-size:20px}}@media(prefers-reduced-motion:reduce){.btn{transition:none}}
+*{box-sizing:border-box}body{margin:0;background:#0b1725;color:#eef6ff;font:17px Arial,sans-serif}.wrap{max-width:900px;margin:auto;padding:24px}h1{color:#74d4f8;font-size:36px}p{line-height:1.5}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.item{background:#193149;border:1px solid #42637d;border-radius:12px;padding:20px}.item h2{font-size:21px;margin:0 0 20px}.button{display:block;text-align:center;padding:13px;background:#148fbd;color:white;text-decoration:none;border-radius:8px;font-weight:bold}.pending{color:#b6c9d8;font-size:14px}footer{margin-top:30px;color:#b6c9d8;font-size:14px}@media(max-width:600px){.wrap{padding:14px}h1{font-size:30px}}
 </style>
 </head>
-<body>
-<main class="wrap">
-<header><div class="eyebrow">Odborné vzdelávanie • Autoopravár</div><h1>Autotesty</h1><p>Interaktívne testy pre odbory <strong>2487 H01 Autoopravár – mechanik</strong> a <strong>2487 H02 Autoopravár – elektrikár</strong>.</p></header>
-<div class="info">Vyber si test a stlač <strong>Spustiť test</strong>. Testy sa otvárajú priamo v prehliadači na počítači aj v mobile. Dostupné sú iba testy, ktoré už boli nahraté na túto stránku.</div>
-<section class="grid" id="tests" aria-label="Zoznam testov"></section>
-<footer>Autor výučbových materiálov: Ing. Stanislav Urban<br>Výsledky sa ukladajú len v otvorenom teste; stránka ich automaticky neposiela učiteľovi.</footer>
-</main>
-<script>
-'use strict';
-// Názvy musia presne zodpovedať HTML súborom nahratým do rovnakého priečinka na GitHub Pages.
-const TESTS=[
- ['T1','Podvozok automobilu','T1_Podvozok_mobil.html'],
- ['T2','Prevody','T2_Prevody_PC_obrazky_vedla_odpovedi.html'],
- ['T3','Časti automobilu','T3_Casti_automobilu_PC_obrazky_vedla_odpovedi.html'],
- ['T4','Zážihový motor','T4_Zazihovy_motor_PC_obrazky_vedla_odpovedi.html'],
- ['T5','Vznetový motor','T5_Vznetovy_motor.html'],
- ['T6','Elektrické zariadenia','T6_Elektricke_zariadenia.html'],
- ['T7','Akumulátor','T7_Akumulator_mobil.html'],
- ['T8','Alternátor a polovodiče','T8_Alternator_mobil_48_otazok_35min_pozadie.html'],
- ['T9','Katalyzátory','T9_Katalyzatory_mobil.html'],
- ['T10','Spúšťač automobilu','T10_Spustac_25_otazok_30min_obrazky.html']
-];
-const list=document.getElementById('tests');
-TESTS.forEach(([number,title,file])=>{
- const card=document.createElement('article');card.className='card';
- const top=document.createElement('div');top.className='top';
- const num=document.createElement('span');num.className='num';num.textContent=number;
- const status=document.createElement('span');status.className='status';status.textContent='Kontrolujem dostupnosť…';
- top.append(num,status);
- const heading=document.createElement('h2');heading.textContent=title;
- const button=document.createElement('a');button.className='btn disabled';button.textContent='Zatiaľ nedostupný';button.setAttribute('aria-disabled','true');
- card.append(top,heading,button);list.appendChild(card);
- // Test sprístupníme iba vtedy, ak je na GitHub Pages skutočne zverejnený.
- fetch(encodeURI(file),{method:'HEAD',cache:'no-store'}).then(response=>{
-  if(!response.ok)throw Error('missing');
-  status.textContent='Dostupný';status.classList.add('ready');
-  button.textContent='▶ Spustiť test';button.classList.remove('disabled');button.removeAttribute('aria-disabled');button.href=encodeURI(file);
- }).catch(()=>{status.textContent='Ešte nenahratý';button.textContent='Zatiaľ nedostupný'});
-});
-</script>
-</body>
-</html>
+<body><main class="wrap">
+<h1>Autotesty</h1>
+<p>Výučbové testy pre odbory <strong>Autoopravár – mechanik</strong> a <strong>Autoopravár – elektrikár</strong>.</p>
+<p>Vyber test. Tlačidlo funguje po nahratí príslušného HTML súboru do rovnakého priečinka na GitHube.</p>
+<div class="grid">
+<div class="item"><h2>T1 – Podvozok automobilu</h2><a class="button" href="T1_Podvozok_mobil.html">▶ Spustiť test</a></div>
+<div class="item"><h2>T2 – Prevody</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T3 – Časti automobilu</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T4 – Zážihový motor</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T5 – Vznetový motor</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T6 – Elektrické zariadenia</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T7 – Akumulátor</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T8 – Alternátor a polovodiče</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T9 – Katalyzátory</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+<div class="item"><h2>T10 – Spúšťač automobilu</h2><p class="pending">Pripravené na doplnenie odkazu po nahratí.</p></div>
+</div>
+<footer>Autor: Ing. Stanislav Urban</footer>
+</main></body></html>
